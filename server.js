@@ -4,22 +4,22 @@ const app = express();
 
 app.use(express.static('public')); 
 
-// 提供给前端的 API 接口
+// API interfaces provided to the frontend
 app.get('/api/thoughts', async (req, res) => {
     try {
         console.log("正在从 Reddit 获取最新数据...");
-        // 抓取 Reddit Showerthoughts 版块最热门的 30 条数据
+        // Scrape the 30 most popular posts from the Reddit Showerthoughts section
         const url = 'https://www.reddit.com/r/Showerthoughts/top.json?limit=30&t=month';
         
-        // 必须带 User-Agent，不然 Reddit 也会拦截我们
+        // We must include the User-Agent, otherwise Reddit will also block us.
         const response = await axios.get(url, {
             headers: { 'User-Agent': 'CreativeCodingStudentProject/1.0' }
         });
 
-        // 解析复杂的 JSON
+        // Parsing complex JSON
         const rawData = response.data.data.children;
         
-        // 我们只提取我们需要的数据：标题（脑洞）、点赞数、作者
+        // Only extract the data I need: title (Brain Hole), number of likes, author
         const cleanData = rawData.map(post => ({
             title: post.data.title,
             ups: post.data.ups,
